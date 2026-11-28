@@ -33,7 +33,7 @@ After the basic comparison app work, I would like to add:
 8. Test the complete platform workflow and update the README with instructions on setup and usage.
 
 ## Current Status
-The basic Flask app runs locally and displays homepage. Stock data loading and comparison calculations are not implemented in the current version yet. Future steps will include working on comparing stock past performance.
+The Flask homepage still runs locally. Historical stock prices for AAPL, MSFT, and GOOGL from 2017 are stored in the data folder now.
 
 ## Planning Documents
 - [Eisenhower Matrix](Eisenhower-Matrix.pdf)
@@ -42,3 +42,6 @@ The basic Flask app runs locally and displays homepage. Stock data loading and c
 
 ## How to Run
 You need Python 3.9 or newer and Git installed. On macOS or Linux open terminal and run `git clone https://github.com/ArjunNadakuduru/Stock-Comparison.git`, then run `cd Stock-Comparison` to open the project folder. Tgen, run `python3 -m venv .venv` to create a virtual environment, then `source .venv/bin/activate` to activate it. Install Flask by running `python -m pip install -r requirements.txt`. Next, start the app with `python app.py` and open http://127.0.0.1:8080 in your browser. You should see the Stock Comparison Tool heading and a message saying that comparison features will be added next. To stop the app, press Control+C in the terminal.
+
+## Stock Data
+The project uses local CSV files for Apple, Microsoft, and Alphabet Class A (GOOGL) from 2017. Each file contains 251 trading dates with Date and Close columns. The details for source and file are in [data/README.md](data/README.md).
