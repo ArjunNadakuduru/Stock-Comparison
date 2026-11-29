@@ -55,16 +55,32 @@ def loadStock(stock):
     return prices
 
 
-def matchStocks(firstStock, secondStock):
+def matchStocks(firstStock, secondStock, startDate="", endDate=""):
     if firstStock == secondStock:
         raise ValueError("Choose two different stocks.")
+
+    for temp in [startDate, endDate]:
+        if temp:
+            try:
+                if date.fromisoformat(temp).isoformat() != temp:
+                    raise ValueError("Invalid date format.")
+            except (ValueError, TypeError):
+                raise ValueError("Enter dates in YYYY-MM-DD format.")
+
+    if startDate and endDate and startDate > endDate:
+        raise ValueError("The start date must be on or before the end date.")
 
     firstData = loadStock(firstStock)
     secondData = loadStock(secondStock)
     matchingDates = sorted(set(firstData) & set(secondData))
 
+    if startDate:
+        matchingDates = [temp for temp in matchingDates if temp >= startDate]
+    if endDate:
+        matchingDates = [temp for temp in matchingDates if temp <= endDate]
+
     if len(matchingDates) < 3:
-        raise ValueError("The selected stocks need at least three matching dates.")
+        raise ValueError("Choose a range with at least three matching trading dates.")
 
     firstPrices = [firstData[temp] for temp in matchingDates]
     secondPrices = [secondData[temp] for temp in matchingDates]

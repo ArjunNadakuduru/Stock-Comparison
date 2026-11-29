@@ -9,14 +9,20 @@ app = Flask(__name__)
 def home():
     firstStock = "AAPL"
     secondStock = "MSFT"
+    startDate = ""
+    endDate = ""
     comparison = None
     error = None
 
     if request.method == "POST":
         firstStock = request.form.get("firstStock", "")
         secondStock = request.form.get("secondStock", "")
+        startDate = request.form.get("startDate", "")
+        endDate = request.form.get("endDate", "")
         try:
-            dates, firstPrices, secondPrices = matchStocks(firstStock, secondStock)
+            dates, firstPrices, secondPrices = matchStocks(
+                firstStock, secondStock, startDate, endDate
+            )
             comparison = {
                 "firstMetrics": calculateMetrics(firstPrices),
                 "secondMetrics": calculateMetrics(secondPrices),
@@ -32,6 +38,8 @@ def home():
         stockNames=stockNames,
         firstStock=firstStock,
         secondStock=secondStock,
+        startDate=startDate,
+        endDate=endDate,
         comparison=comparison,
         error=error
     )

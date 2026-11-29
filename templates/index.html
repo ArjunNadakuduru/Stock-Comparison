@@ -8,7 +8,7 @@
 </head>
 <body>
     <h1>Stock Comparison Tool</h1>
-    <p>Compare historical stock performance.</p>
+    <p>Compare historical stock performance using 2017 data.</p>
 
     <form action="{{ url_for('home') }}" method="post">
         <div class="stockField">
@@ -30,6 +30,14 @@
                 </option>
                 {% endfor %}
             </select>
+        </div>
+        <div class="dateField">
+            <label for="startDate">Start date (optional)</label>
+            <input type="date" id="startDate" name="startDate" value="{{ startDate }}">
+        </div>
+        <div class="dateField">
+            <label for="endDate">End date (optional)</label>
+            <input type="date" id="endDate" name="endDate" value="{{ endDate }}">
         </div>
         <button type="submit">Compare</button>
     </form>

@@ -11,7 +11,7 @@ form {
     margin: 25px 0;
 }
 
-.stockField {
+.stockField, .dateField {
     display: inline-block;
     margin: 0 20px 15px 0;
 }
@@ -21,7 +21,7 @@ label {
     margin-bottom: 4px;
 }
 
-select, button {
+select, input, button {
     font: inherit;
     padding: 8px;
 }
