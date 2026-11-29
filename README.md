@@ -1,20 +1,46 @@
 # Stock Comparison Tool
 
-Compare two stocks using historical prices.
+A tool for comparing historical stock performance.
 
 ## The Problem
 
-I wanted an easier way to compare how two stocks performed over the same period. Looking at their current prices alone does not show how much they fluctuated along the way.
+I want to make it easier to compare stocks rather than just looking at current prices. This project uses historical price data to show how two stocks performed over the same period and how much their prices fluctuated.
+
+## MVP
+
+Users can select two stocks and compare their percentage returns, volatility, and largest percentage drops from a previous peak. Results appear side by side in a table with short explanations of each metric.
+
+The app reads local CSV files, checks for invalid data, and uses matching dates for both stocks. If there isn't enough data to use, it displays an error message.
 
 ## How It Works
 
 The form sends the selected stocks and dates to Flask. stockData.py reads the CSV files and checks their contents. It keeps dates that appear in both files and applies the selected date range. metrics.py calculates the results, which appear beside each other on the page.
 
-![System diagram](System-Diagram.svg)
+![System diagram](System-Diagram.png)
 
 ## Tech Stack
 
-Python handles the data processing and calculations. Flask connects that code to a webpage built with HTML and CSS. The csv and statistics modules come with Python. Stock prices are stored in local CSV files. Git tracks changes to the project, and the repository is hosted on GitHub.
+- Python for processing stock data and calculating metrics.
+- Flask for handling user selection and displaying comparison results.
+- HTML and CSS for the stock selection page and comparison table.
+- Python's built-in csv module and statistics module for reading data and performing calculations.
+- Git and GitHub for version control and documentation.
+- Local CSV files for data storage.
+
+## Build Plan
+
+1. Set up the GitHub repository, project folders, Python environment, and README.
+2. Create a basic Flask application and confirm the homepage opens locally.
+3. Find and verify historical stock data and add CSV files for a small sample selection of stocks. Document the source and file format.
+4. Read stock data from CSV files and check for invalid or missing values. Use matching dates to compare two stocks over the same period.
+5. Implement calculations like percentage return and volatility, and check small sample results against hand calculations.
+6. Build an HTML form with two stock selectors and use the selections for the comparison calculations.
+7. Display results in a comparison table with brief explanations of each metric.
+8. Test the complete workflow and update the README with setup and usage instructions.
+
+## Current Status
+
+The MVP runs locally. Users can compare two stocks over the full dataset or an optional date range. The results include the actual comparison dates. The date-range feature was developed on its own branch and merged into main.
 
 ## How to Run
 
@@ -32,6 +58,16 @@ Choose AAPL as the first stock and MSFT as the second. Leave the dates blank and
 
 You can then try January 1 through January 31, 2017. The comparison should use 20 trading dates, with an AAPL return of 4.48%.
 
+## Stock Data
+
+The project uses local CSV files for Apple (AAPL), Microsoft (MSFT), and Alphabet Class A (GOOGL) from 2017. Each file contains 251 trading dates with Date and Close columns. Dates use YYYY-MM-DD format, and prices are in US dollars.
+
+The source link and details about how the files were prepared are in [data/README.md](data/README.md).
+
+## Data Processing
+
+stockData.py reads each CSV file into a dictionary of dates and prices. It checks the column names and rejects invalid rows. It also checks for duplicate dates. Comparisons use at least three dates shared by both stocks, sorted from oldest to newest.
+
 ## Calculations
 
 Return measures the percentage change from the first price to the last.
@@ -42,11 +78,9 @@ Maximum drawdown is the largest percentage drop from an earlier peak. It is disp
 
 For example, the price sequence `100 -> 110 -> 99` gives an overall return of -1%. The drop from 110 to 99 gives a maximum drawdown of 10%. Volatility for that example is about 14.14%.
 
-## Stock Data
+## Date Range
 
-The bundled data comes from Plotly's historical stock dataset. Each stock has 251 recorded trading dates from 2017. The files have Date and Close columns, with prices in US dollars. Dates use YYYY-MM-DD format.
-
-The source link and details about how the files were prepared are in [data/README.md](data/README.md).
+The start and end dates are optional. Both boundaries are included when a matching trading date exists. Leaving either field blank uses the available data on that side of the range. A comparison needs at least three matching trading dates.
 
 ## Tests
 
@@ -67,7 +101,8 @@ There are 24 tests. Some check calculations against known answers. Others test d
 ## Planning Documents
 
 - [Eisenhower Matrix](Eisenhower-Matrix.pdf)
-- [Original editable diagram](System-Diagram.drawio)
+- [System Diagram](System-Diagram.png)
+- [Editable System Diagram](System-Diagram.drawio)
 
 ## Demo
 
