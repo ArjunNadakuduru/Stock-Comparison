@@ -1,4 +1,4 @@
-# Stock Comparison Tool
+The Flask homepage runs locally. The Python functions read the stock CSV files, check their contents, and match trading dates between two stocks.# Stock Comparison Tool
 
 ## Project Goal
 I want to make it easier to compare stocks rather than just looking at current prices. This project will use historical price data to show how two stocks performed over the same period and how much their prices fluctuated.
@@ -33,7 +33,7 @@ After the basic comparison app work, I would like to add:
 8. Test the complete platform workflow and update the README with instructions on setup and usage.
 
 ## Current Status
-The Flask homepage still runs locally. Historical stock prices for AAPL, MSFT, and GOOGL from 2017 are stored in the data folder now.
+The Flask homepage runs locally still. The Python functions read the stock CSV files, checks their contents, and match trading dates between two stocks.
 
 ## Planning Documents
 - [Eisenhower Matrix](Eisenhower-Matrix.pdf)
@@ -45,3 +45,6 @@ You need Python 3.9 or newer and Git installed. On macOS or Linux open terminal 
 
 ## Stock Data
 The project uses local CSV files for Apple, Microsoft, and Alphabet Class A (GOOGL) from 2017. Each file contains 251 trading dates with Date and Close columns. The details for source and file are in [data/README.md](data/README.md).
+
+## Data Processing
+stockData.py reads each CSV file into a dictionary of dates and prices. It checks for missing files, incorrect columns, invalid dates, invalid prices, and duplicate dates. Comparisons use at least three dates shared by both stocks which are sorted from oldest to newest.
