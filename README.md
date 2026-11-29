@@ -11,7 +11,6 @@ The app will read local CSV files, check for invalid data, and use matching date
 ## Future Plans
 After the basic comparison app work, I would like to add:
 -Charts showing historical prices.
--An option to choose a specific date range.
 -Automatic price updates through a stock API
 
 ## Tech Stack
@@ -33,7 +32,7 @@ After the basic comparison app work, I would like to add:
 8. Test the complete platform workflow and update the README with instructions on setup and usage.
 
 ## Current Status
-The MVP runs locally. Users are able to select two stocks and view their return, volatility, and maximum drawdown in a comparison table. The page shows the comparison dates and explains each metric.
+The MVP runs locally. Users can compare two stocks over the full dataset or an optional date range. The results show return, volatility, maximum drawdown, and the actual comparison dates.
 
 ## Planning Documents
 - [Eisenhower Matrix](Eisenhower-Matrix.pdf)
@@ -56,3 +55,13 @@ For the prices 100, 110, and 99, the return is -1%, volatility is about 14.14%, 
 
 ## Tests
 Run `python3 -m unittest discover -s tests -p "test*.py"` from the project folder. The tests check known results, constant prices, rising and falling prices, drawdowns before and after a new peak, and invalid input.
+
+## Date Range
+The start and end dates are optional and include matching trading dates on both boundaries. Leaving either field blank uses the available data on that side of the range. The included data covers 2017. A comparison needs at least three matching trading dates.
+
+## Roadmap
+- [x] Build the MVP with stock selection and comparison results.
+- [x] Add custom date ranges on a feature branch (Schedule feature).
+- [ ] Test the complete app and fix issues.
+- [ ] Finish the README and system diagram and check a fresh clone.
+- [ ] Record the walkthrough and add the video link.
