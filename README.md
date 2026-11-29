@@ -1,4 +1,4 @@
-The Flask homepage runs locally. The Python functions read the stock CSV files, check their contents, and match trading dates between two stocks.# Stock Comparison Tool
+# Stock Comparison Tool
 
 ## Project Goal
 I want to make it easier to compare stocks rather than just looking at current prices. This project will use historical price data to show how two stocks performed over the same period and how much their prices fluctuated.
@@ -33,7 +33,7 @@ After the basic comparison app work, I would like to add:
 8. Test the complete platform workflow and update the README with instructions on setup and usage.
 
 ## Current Status
-The Flask homepage runs locally still. The Python functions read the stock CSV files, checks their contents, and match trading dates between two stocks.
+The Flask homepage runs locally still. The Python functions load stock data, match trading dates, and calculate return, volatility, and maximum drawdown.
 
 ## Planning Documents
 - [Eisenhower Matrix](Eisenhower-Matrix.pdf)
@@ -48,3 +48,11 @@ The project uses local CSV files for Apple, Microsoft, and Alphabet Class A (GOO
 
 ## Data Processing
 stockData.py reads each CSV file into a dictionary of dates and prices. It checks for missing files, incorrect columns, invalid dates, invalid prices, and duplicate dates. Comparisons use at least three dates shared by both stocks which are sorted from oldest to newest.
+
+## Calculations
+metrics.py calculates percentage return, volatility, and maximum drawdown. Return is the percentage change from the first price to the last. Volatility is the sample standard deviation of percentage changes between consecutive matched dates. Maximum drawdown is the largest percentage drop from a previous peak and is shown as a positive percentage.
+
+For the prices 100, 110, and 99, the return is -1%, volatility is about 14.14%, and maximum drawdown is 10%.
+
+## Tests
+Run `python3 -m unittest discover -s tests -p "test*.py"` from the project folder. The tests check known results, constant prices, rising and falling prices, drawdowns before and after a new peak, and invalid input.
