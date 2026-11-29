@@ -93,7 +93,7 @@ There are 24 tests. Some check calculations against known answers. Others test d
 - [x] Build the basic stock comparison app.
 - [x] Add optional date ranges on a feature branch (Schedule feature).
 - [x] Test the app and its error handling.
-- [ ] Finish the README and diagram and check setup from a fresh clone.
+- [x] Finish the README and diagram and check setup from a fresh clone.
 - [ ] Record the walkthrough and add its link.
 - [ ] Add historical price charts.
 - [ ] Add automatic updates through a stock API.
