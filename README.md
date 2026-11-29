@@ -54,7 +54,7 @@ metrics.py calculates percentage return, volatility, and maximum drawdown. Retur
 For the prices 100, 110, and 99, the return is -1%, volatility is about 14.14%, and maximum drawdown is 10%.
 
 ## Tests
-Run `python3 -m unittest discover -s tests -p "test*.py"` from the project folder. The tests check known results, constant prices, rising and falling prices, drawdowns before and after a new peak, and invalid input.
+Run `python3 -m unittest discover -s tests -p "test*.py" -v` from project folder. The tests cover calculations, date filtering, stock comparisons, and error handling for missing or invalid data.
 
 ## Date Range
 The start and end dates are optional and include matching trading dates on both boundaries. Leaving either field blank uses the available data on that side of the range. The included data covers 2017. A comparison needs at least three matching trading dates.
@@ -62,6 +62,6 @@ The start and end dates are optional and include matching trading dates on both 
 ## Roadmap
 - [x] Build the MVP with stock selection and comparison results.
 - [x] Add custom date ranges on a feature branch (Schedule feature).
-- [ ] Test the complete app and fix issues.
+- [x] Test the complete app and check error handling.
 - [ ] Finish the README and system diagram and check a fresh clone.
 - [ ] Record the walkthrough and add the video link.
