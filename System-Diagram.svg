@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="760" viewBox="0 0 760 760">
+    <rect width="760" height="760" fill="white"/>
+    <g fill="white" stroke="#333" stroke-width="1.5">
+        <rect x="230" y="30" width="300" height="65"/>
+        <rect x="230" y="145" width="300" height="65"/>
+        <rect x="230" y="260" width="300" height="75"/>
+        <rect x="20" y="260" width="165" height="75"/>
+        <path d="M380 375 L510 425 L380 475 L250 425 Z"/>
+        <rect x="570" y="390" width="170" height="70"/>
+        <rect x="230" y="525" width="300" height="65"/>
+        <rect x="230" y="640" width="300" height="80"/>
+    </g>
+    <g fill="none" stroke="#333" stroke-width="1.5">
+        <path d="M380 95 V145"/>
+        <path d="M380 210 V260"/>
+        <path d="M185 297 H230"/>
+        <path d="M380 335 V375"/>
+        <path d="M510 425 H570"/>
+        <path d="M380 475 V525"/>
+        <path d="M380 590 V640"/>
+        <path d="M655 460 V680 H530"/>
+        <path d="M230 680 H10 V62 H230"/>
+    </g>
+    <g fill="#333">
+        <polygon points="380,145 375,137 385,137"/>
+        <polygon points="380,260 375,252 385,252"/>
+        <polygon points="230,297 222,292 222,302"/>
+        <polygon points="380,375 375,367 385,367"/>
+        <polygon points="570,425 562,420 562,430"/>
+        <polygon points="380,525 375,517 385,517"/>
+        <polygon points="380,640 375,632 385,632"/>
+        <polygon points="530,680 538,675 538,685"/>
+        <polygon points="230,62 222,57 222,67"/>
+    </g>
+    <g fill="#222">
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="56">Browser</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="78">Stock choices, dates, and results</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="171">app.py</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="193">Receive form selections</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="287">stockData.py</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="311">Validate, match, and filter dates</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="102" y="287">data/*.csv</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="102" y="311">2017 stock prices</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="420">Valid data and</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="440">3+ matching dates?</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="540" y="413">No</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="403" y="505">Yes</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="655" y="430">Error message</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="551">metrics.py</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="574">Return, volatility, and drawdown</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="664">Render results or error</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="686">templates/index.html</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="380" y="708">static/style.css</text>
+        <text font-family="Helvetica" font-size="15" text-anchor="middle" x="52" y="602">HTML</text>
+    </g>
+</svg>

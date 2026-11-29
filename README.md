@@ -1,67 +1,74 @@
 # Stock Comparison Tool
 
-## Project Goal
-I want to make it easier to compare stocks rather than just looking at current prices. This project will use historical price data to show how two stocks performed over the same period and how much their prices fluctuated.
+Compare two stocks using historical prices.
 
-## MVP
-The first version will let users select two stocks and compare their percentage returns, volatility, and largest percentage drops from a previous peak. Results will appear side by side in a table with short explanations of each metric.
+## The Problem
 
-The app will read local CSV files, check for invalid data, and use matching dates for both stocks. If there isn't enough data to use, it will display an error message.
+I wanted an easier way to compare how two stocks performed over the same period. Looking at their current prices alone does not show how much they fluctuated along the way.
 
-## Future Plans
-After the basic comparison app work, I would like to add:
--Charts showing historical prices.
--Automatic price updates through a stock API
+## How It Works
+
+The form sends the selected stocks and dates to Flask. stockData.py reads the CSV files and checks their contents. It keeps dates that appear in both files and applies the selected date range. metrics.py calculates the results, which appear beside each other on the page.
+
+![System diagram](System-Diagram.svg)
 
 ## Tech Stack
--Python for processing stock data and for calculating metrics.
--Flask for handling user selection and displaying results of comparisons.
--HTML and CSS for selecting stocks, pages, and comparison tables.
--Python's built-in csv module and statistics module for reading data and performing calculations.
--Git and GitHub will be used for version control and documentation.
--Local CSV files will be used for the data rather than a live API for the MVP.
 
-## Build Plan
-1. Set up the GitHub repository, folders for project, python envioronment, and README.
-2. Create basic Flask application and confirm homepage opens locally.
-3. Find and verify historical stock data and add CSV files for a small sample selection of stocks. Document the source and file format.
-4. Read stock data from CSV files and check for invalid or missing values. Use matching dates to compare two stocks over the same period.
-5. Implement calculations like percentage return, volatility, etc., and check small sample results against hand calculations.
-6. Build HTML form with two stock selectors and use the selections of stocks for the comparison calculations.
-7. Display results in a use friendly comparison table with brief explanations of what each metric is.
-8. Test the complete platform workflow and update the README with instructions on setup and usage.
-
-## Current Status
-The MVP runs locally. Users can compare two stocks over the full dataset or an optional date range. The results show return, volatility, maximum drawdown, and the actual comparison dates.
-
-## Planning Documents
-- [Eisenhower Matrix](Eisenhower-Matrix.pdf)
-- [System Diagram](System-Diagram.png)
-- [Editable System Diagram](System-Diagram.drawio)
+Python handles the data processing and calculations. Flask connects that code to a webpage built with HTML and CSS. The csv and statistics modules come with Python. Stock prices are stored in local CSV files. Git tracks changes to the project, and the repository is hosted on GitHub.
 
 ## How to Run
-You need Python 3.9 or newer and Git installed. On macOS or Linux, open Terminal and run `git clone https://github.com/ArjunNadakuduru/Stock-Comparison.git`, then run `cd Stock-Comparison` to open the project folder. Run `python3 -m venv .venv` to create a virtual environment, then `source .venv/bin/activate` to activate it. Install Flask by running `python -m pip install -r requirements.txt`. Start the app with `python app.py` and open http://127.0.0.1:8080 in your browser. Choose two different stocks and click Compare to view the results. To stop the app from running press Control+C in the terminal.
 
-## Stock Data
-The project uses local CSV files for Apple, Microsoft, and Alphabet Class A (GOOGL) from 2017. Each file contains 251 trading dates with Date and Close columns. The details for source and file are in [data/README.md](data/README.md).
+You need Python 3.9 or newer and Git installed. These commands are for macOS or Linux. Open Terminal and run `git clone https://github.com/ArjunNadakuduru/Stock-Comparison.git`, then `cd Stock-Comparison`.
 
-## Data Processing
-stockData.py reads each CSV file into a dictionary of dates and prices. It checks for missing files, incorrect columns, invalid dates, invalid prices, and duplicate dates. Comparisons use at least three dates shared by both stocks which are sorted from oldest to newest.
+Create a virtual environment with `python3 -m venv .venv` and activate it with `source .venv/bin/activate`. Run `python -m pip install -r requirements.txt` to install Flask and its dependencies.
+
+Run `python app.py`, then open http://127.0.0.1:8080 in your browser. Choose two different stocks and click Compare. Press Control+C in Terminal when you want to stop the app.
+
+You can leave the dates blank to compare the full dataset. You can also enter just a start date or an end date. The app uses matching trading dates within those limits and shows the actual period above the results. The included data is from 2017.
+
+## Trying It Out
+
+Choose AAPL as the first stock and MSFT as the second. Leave the dates blank and click Compare. The results should cover 251 trading dates, from January 3 to December 29, 2017. AAPL's return over that period should be 45.70%.
+
+You can then try January 1 through January 31, 2017. The comparison should use 20 trading dates, with an AAPL return of 4.48%.
 
 ## Calculations
-metrics.py calculates percentage return, volatility, and maximum drawdown. Return is the percentage change from the first price to the last. Volatility is the sample standard deviation of percentage changes between consecutive matched dates. Maximum drawdown is the largest percentage drop from a previous peak and is shown as a positive percentage.
 
-For the prices 100, 110, and 99, the return is -1%, volatility is about 14.14%, and maximum drawdown is 10%.
+Return measures the percentage change from the first price to the last.
+
+Volatility measures how much the percentage changes between matched prices vary. The app calculates their sample standard deviation without annualizing it.
+
+Maximum drawdown is the largest percentage drop from an earlier peak. It is displayed as a positive percentage.
+
+For example, the price sequence `100 -> 110 -> 99` gives an overall return of -1%. The drop from 110 to 99 gives a maximum drawdown of 10%. Volatility for that example is about 14.14%.
+
+## Stock Data
+
+The bundled data comes from Plotly's historical stock dataset. Each stock has 251 recorded trading dates from 2017. The files have Date and Close columns, with prices in US dollars. Dates use YYYY-MM-DD format.
+
+The source link and details about how the files were prepared are in [data/README.md](data/README.md).
 
 ## Tests
-Run `python3 -m unittest discover -s tests -p "test*.py" -v` from project folder. The tests cover calculations, date filtering, stock comparisons, and error handling for missing or invalid data.
 
-## Date Range
-The start and end dates are optional and include matching trading dates on both boundaries. Leaving either field blank uses the available data on that side of the range. The included data covers 2017. A comparison needs at least three matching trading dates.
+With the virtual environment active, run `python -m unittest discover -s tests -p "test*.py" -v` from the project folder.
+
+There are 24 tests. Some check calculations against known answers. Others test date filtering or submit forms to Flask. Temporary files are used to check what happens when stock data is missing or invalid.
 
 ## Roadmap
-- [x] Build the MVP with stock selection and comparison results.
-- [x] Add custom date ranges on a feature branch (Schedule feature).
-- [x] Test the complete app and check error handling.
-- [ ] Finish the README and system diagram and check a fresh clone.
-- [ ] Record the walkthrough and add the video link.
+
+- [x] Build the basic stock comparison app.
+- [x] Add optional date ranges on a feature branch (Schedule feature).
+- [x] Test the app and its error handling.
+- [ ] Finish the README and diagram and check setup from a fresh clone.
+- [ ] Record the walkthrough and add its link.
+- [ ] Add historical price charts.
+- [ ] Add automatic updates through a stock API.
+
+## Planning Documents
+
+- [Eisenhower Matrix](Eisenhower-Matrix.pdf)
+- [Original editable diagram](System-Diagram.drawio)
+
+## Demo
+
+Not recorded yet.
