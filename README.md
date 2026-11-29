@@ -33,7 +33,7 @@ After the basic comparison app work, I would like to add:
 8. Test the complete platform workflow and update the README with instructions on setup and usage.
 
 ## Current Status
-The Flask homepage runs locally still. The Python functions load stock data, match trading dates, and calculate return, volatility, and maximum drawdown.
+The MVP runs locally. Users are able to select two stocks and view their return, volatility, and maximum drawdown in a comparison table. The page shows the comparison dates and explains each metric.
 
 ## Planning Documents
 - [Eisenhower Matrix](Eisenhower-Matrix.pdf)
@@ -41,7 +41,7 @@ The Flask homepage runs locally still. The Python functions load stock data, mat
 - [Editable System Diagram](System-Diagram.drawio)
 
 ## How to Run
-You need Python 3.9 or newer and Git installed. On macOS or Linux open terminal and run `git clone https://github.com/ArjunNadakuduru/Stock-Comparison.git`, then run `cd Stock-Comparison` to open the project folder. Tgen, run `python3 -m venv .venv` to create a virtual environment, then `source .venv/bin/activate` to activate it. Install Flask by running `python -m pip install -r requirements.txt`. Next, start the app with `python app.py` and open http://127.0.0.1:8080 in your browser. You should see the Stock Comparison Tool heading and a message saying that comparison features will be added next. To stop the app, press Control+C in the terminal.
+You need Python 3.9 or newer and Git installed. On macOS or Linux, open Terminal and run `git clone https://github.com/ArjunNadakuduru/Stock-Comparison.git`, then run `cd Stock-Comparison` to open the project folder. Run `python3 -m venv .venv` to create a virtual environment, then `source .venv/bin/activate` to activate it. Install Flask by running `python -m pip install -r requirements.txt`. Start the app with `python app.py` and open http://127.0.0.1:8080 in your browser. Choose two different stocks and click Compare to view the results. To stop the app from running press Control+C in the terminal.
 
 ## Stock Data
 The project uses local CSV files for Apple, Microsoft, and Alphabet Class A (GOOGL) from 2017. Each file contains 251 trading dates with Date and Close columns. The details for source and file are in [data/README.md](data/README.md).

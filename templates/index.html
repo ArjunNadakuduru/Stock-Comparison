@@ -4,10 +4,75 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stock Comparison Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <h1>Stock Comparison Tool</h1>
-    <p>Compare historical stock returns, volatility, and maximum drawdown.</p>
-    <p>The homepage is working. Stock selection and comparison results will be added next.</p>
+    <p>Compare historical stock performance.</p>
+
+    <form action="{{ url_for('home') }}" method="post">
+        <div class="stockField">
+            <label for="firstStock">First stock</label>
+            <select id="firstStock" name="firstStock" required>
+                {% for stock, name in stockNames.items() %}
+                <option value="{{ stock }}" {% if stock == firstStock %}selected{% endif %}>
+                    {{ stock }} - {{ name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="stockField">
+            <label for="secondStock">Second stock</label>
+            <select id="secondStock" name="secondStock" required>
+                {% for stock, name in stockNames.items() %}
+                <option value="{{ stock }}" {% if stock == secondStock %}selected{% endif %}>
+                    {{ stock }} - {{ name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit">Compare</button>
+    </form>
+
+    {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if comparison %}
+    <h2>Results</h2>
+    <p>Period: {{ comparison["startDate"] }} to {{ comparison["endDate"] }} ({{ comparison["count"] }} matching trading dates).</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">{{ firstStock }}</th>
+                <th scope="col">{{ secondStock }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Return</th>
+                <td>{{ "%.2f"|format(comparison["firstMetrics"]["return"]) }}%</td>
+                <td>{{ "%.2f"|format(comparison["secondMetrics"]["return"]) }}%</td>
+            </tr>
+            <tr>
+                <th scope="row">Volatility</th>
+                <td>{{ "%.2f"|format(comparison["firstMetrics"]["volatility"]) }}%</td>
+                <td>{{ "%.2f"|format(comparison["secondMetrics"]["volatility"]) }}%</td>
+            </tr>
+            <tr>
+                <th scope="row">Maximum drawdown</th>
+                <td>{{ "%.2f"|format(comparison["firstMetrics"]["maxDrawdown"]) }}%</td>
+                <td>{{ "%.2f"|format(comparison["secondMetrics"]["maxDrawdown"]) }}%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>What the metrics mean</h3>
+    <p><strong>Return:</strong> Percentage change from the first price to the last.</p>
+    <p><strong>Volatility:</strong> Sample standard deviation of percentage changes between consecutive matched dates. Higher values mean larger price fluctuations.</p>
+    <p><strong>Maximum drawdown:</strong> Largest percentage drop from an earlier peak, shown as a positive percentage.</p>
+    {% endif %}
 </body>
 </html>

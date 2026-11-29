@@ -1,0 +1,50 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.5;
+    color: #222;
+}
+
+form {
+    margin: 25px 0;
+}
+
+.stockField {
+    display: inline-block;
+    margin: 0 20px 15px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+select, button {
+    font: inherit;
+    padding: 8px;
+}
+
+button {
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+thead {
+    background: #f3f3f3;
+}
+
+.error {
+    color: #a00;
+}
