@@ -94,7 +94,7 @@ There are 24 tests. Some check calculations against known answers. Others test d
 - [x] Add optional date ranges on a feature branch (Schedule feature).
 - [x] Test the app and its error handling.
 - [x] Finish the README and diagram and check setup from a fresh clone.
-- [ ] Record the walkthrough and add its link.
+- [x] Record the walkthrough and add its link.
 - [ ] Add historical price charts.
 - [ ] Add automatic updates through a stock API.
 
@@ -106,4 +106,4 @@ There are 24 tests. Some check calculations against known answers. Others test d
 
 ## Demo
 
-Not recorded yet.
+[Watch the walkthrough](https://youtu.be/Q1YAiQ4Qc9A)
