@@ -93,6 +93,11 @@
             <mxPoint x="640" y="70" as="targetPoint" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="y6XRaiArdMidOz1Zpcve-92" connectable="0" parent="y6XRaiArdMidOz1Zpcve-81" style="edgeLabel;resizable=0;html=1;inheritText=1;;align=center;verticalAlign=middle;fontSize=12;defaultLabelBackgroundColor=page;" value="User&lt;br&gt;exits" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-25" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="y6XRaiArdMidOz1Zpcve-82" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Start" vertex="1">
           <mxGeometry height="55" width="70" x="395" y="570" as="geometry" />
         </mxCell>
